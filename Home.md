@@ -46,3 +46,14 @@ The clients exposes two classes:
 
 * **MeianClient()**: this is syncronous TCP client to get and set alarm box parameters and to get events and logs.
 * **MeianPushClient()**: this is an asyncronous TCP client to subscribe and received push events/alarms.
+
+## TODO
+
+* better code cleanup / formatting
+* better logging / debug / error management
+* any ideas for lists? is it a correct approach to get and return all list items instead of 2, 8 or so with an offset?
+* _xmlprocessor(): there are all data types and they are processed in the best way?
+* MeianPushClient(): any PR is welcome!
+* testing on different alarm box models and firmware versions
+* listen audio from alarm box? there is a microphone, is connected to the GSM module or could be used to stream audio over IP? and how?
+* how to export the alarm box configuration at all?
