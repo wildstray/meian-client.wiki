@@ -18,7 +18,7 @@ If you want to look for Meian/Focus alarms or verify if your safety alarm system
 
 Communications occurs on TCP port 18034. There are three message types: 1) get/set ('@ieM') 2) push ('@alA') 3) keepalive ('%maI'). 
 
-An example of message exchange:
+An example of message exchange (without blank spaces, put only for better clarity):
 
 C: `@ieM 0123 0001 0000<encrypted request>0123`
 
@@ -36,7 +36,7 @@ XML tags values have headers that defines data type and data lenght (es. STR, PW
 
 An example of push alarm message:
 
-S: `<Root><Host><Alarm><Cid>STR,4|3441</Cid><Content>STR,12|M. Partielle</Content><Time>DTA|2018.09.02.01.12.01</Time>    <Zone>S32,0,99|70</Zone><ZoneName>STR,16|</ZoneName><Name>STR,15|ORION IP2      </Name><Err/></Alarm></Host></Root>`
+S: `<Root><Host><Alarm><Cid>STR,4|3441</Cid><Content>STR,12|M. Partielle</Content><Time>DTA|2018.09.02.01.12.01</Time><Zone>S32,0,99|70</Zone><ZoneName>STR,16|</ZoneName><Name>STR,15|ORION IP2      </Name><Err/></Alarm></Host></Root>`
 
 get/set request requires username/password authentication, push subscription don't.
 
