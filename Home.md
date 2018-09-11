@@ -20,17 +20,25 @@ Communications occurs on TCP port 18034. There are three message types: 1) get/s
 
 An example of message exchange:
 
-@ieM 0123 0001 0000<encrypted request>0123
-@ieM 0200 0001 0000<encrypted response>-001
+C: `@ieM 0123 0001 0000<encrypted request>0123`
+
+S: `@ieM 0200 0001 0000<encrypted response>-001`
 
 First 4 bytes is the message type, next four bytes are size of encrypted data, next four bytes are a sequence number (I think for asyncronous communications), next four bytes are always zeroes then there is an encrypted request or response. Last four bytes are size of encrypted data for request, 0000 or -001 for response. Headers and footer are ASCII, encypted data is binary.
 
 Request and response are RESTful XML XOR encrypted with a 128 bytes key. An example or cleartext request and response:
 
-<Root><Host><GetAlarmStatus><DevStatus/><Err/></GetAlarmStatus></Host></Root>
-<Root><Host><GetAlarmStatus><DevStatus>TYP,DISARM|1</DevStatus><Err>ERR|00</Err></GetAlarmStatus></Host></Root>
+C: `<Root><Host><GetAlarmStatus><DevStatus/><Err/></GetAlarmStatus></Host></Root>`
+
+S: `<Root><Host><GetAlarmStatus><DevStatus>TYP,DISARM|1</DevStatus><Err>ERR|00</Err></GetAlarmStatus></Host></Root>`
 
 XML tags values have headers that defines data type and data lenght (es. STR, PWD, NUM, BOL).
+
+An example of push alarm message:
+
+S: `<Root><Host><Alarm><Cid>STR,4|3441</Cid><Content>STR,12|M. Partielle</Content><Time>DTA|2018.09.02.01.12.01</Time>    <Zone>S32,0,99|70</Zone><ZoneName>STR,16|</ZoneName><Name>STR,15|ORION IP2      </Name><Err/></Alarm></Host></Root>`
+
+get/set request requires username/password authentication, push subscription don't.
 
 ## Meain Client
 
