@@ -49,10 +49,12 @@ The clients exposes two classes:
 
 ## TODO
 
-* better code cleanup / formatting
-* better logging / debug / error management
+* better test case
+* better error management?
+* debugging/logging?
 * any ideas for lists? is it a correct approach to get and return all list items instead of 2, 8 or so with an offset?
-* _xmlprocessor(): there are all data types and they are processed in the best way?
+* _xmlread(): there are all data types and they are processed in the best way?
+* would it be possibile to write an _xmlwrite() processor to automagically set the data type for the value?
 * MeianPushClient(): any PR is welcome!
 * testing on different alarm box models and firmware versions
 * listen audio from alarm box? there is a microphone, is connected to the GSM module or could be used to stream audio over IP? and how?
