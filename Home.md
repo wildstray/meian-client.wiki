@@ -59,4 +59,4 @@ The clients exposes two classes:
 * testing on different alarm box models and firmware versions
 * listen audio from alarm box? there is a microphone, is connected to the GSM module or could be used to stream audio over IP? and how?
 * how to export the alarm box configuration at all?
-* packet capture, analyze and write SetRemote(), SetSensor() and SetSwitch() missing set functions.
+ 
